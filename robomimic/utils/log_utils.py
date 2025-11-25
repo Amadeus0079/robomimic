@@ -38,6 +38,10 @@ class PrintLogger(object):
         # you might want to specify some extra behavior here.
         pass
 
+    def isatty(self):
+        # tell libraries (e.g. wandb) this stream is not an interactive TTY
+        return False
+
 
 class DataLogger(object):
     """

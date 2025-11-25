@@ -126,3 +126,12 @@ expdata
 
 # private macros
 macros_private.py
+
+# config folder
+configs
+
+# soft link
+tmp
+
+# wandb
+wandb

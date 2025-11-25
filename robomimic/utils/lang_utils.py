@@ -11,7 +11,11 @@ class LangEncoder:
             model_variant,
             cache_dir=os.path.expanduser("~/tmp/clip")
         ).to(device).eval()
-        self.tz = AutoTokenizer.from_pretrained(model_variant, TOKENIZERS_PARALLELISM=True)
+        self.tz = AutoTokenizer.from_pretrained(
+            model_variant,
+            cache_dir=os.path.expanduser("~/tmp/clip"),
+            TOKENIZERS_PARALLELISM=True
+        )
 
     def get_lang_emb(self, lang):
         if lang is None:

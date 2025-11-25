@@ -4,7 +4,7 @@ from robomimic.scripts.config_gen.config_gen_utils import *
 def make_generator_helper(args):
     algo_name_short = "diffusion_policy"
 
-    args.abs_actions = True
+    args.abs_actions = False
 
     generator = get_generator(
         algo_name="diffusion_policy",
@@ -28,6 +28,10 @@ def make_generator_helper(args):
             (get_robocasa_ds("RestockPantry", filter_key="50_demos"), "RestockPantry"),
             (get_robocasa_ds("PreSoakPan", filter_key="50_demos"), "PreSoakPan"),
             (get_robocasa_ds("PrepareCoffee", filter_key="50_demos"), "PrepareCoffee"),
+
+            # single stage tasks
+            (get_robocasa_ds("PnPCounterToSink", src="mg", filter_key="300_demos"), "PnPCounterToSink"),
+            (get_robocasa_ds("PnPSinkToCounter", src="mg", filter_key="300_demos"), "PnPSinkToCounter"),
         ]
     )
     
