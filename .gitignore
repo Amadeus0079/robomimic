@@ -135,3 +135,6 @@ tmp
 
 # wandb
 wandb
+
+# VS Code settings
+.vscode/
